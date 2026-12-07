@@ -76,8 +76,8 @@ a{color:#e6e0d2}a:hover{color:#c9a46a}
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 40px 28px">
 
 <a href="forum.html" class="sp-card" style="display: block; text-decoration: none">
-<div class="sp-tile sp-scan" style="position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid #2a2724; background: #000"><img class="sp-bg" src="a/tile-forum.jpg" alt="" style="filter: brightness(.88) saturate(.85) blur(.6px)"><div style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); background: #2e6e6b; box-shadow: 0 0 0 1px rgba(241,230,214,.25) inset; padding: 18px 20px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-family: 'Michroma', sans-serif; font-size: 38px; line-height: 1; letter-spacing: .3em; padding-left: .3em; color: #f1e6d6">FORUM</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .24em; color: #cfe3dc">ATRIUM · NATATORIUM</span></div></div>
-<div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">Liminal mall synth · VST3 · CLAP</span><span style="font-family: 'VT323', monospace; font-size: 26px; line-height: 1; color: #c9a46a">US$24</span></div>
+<div class="sp-tile sp-scan" style="position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid #2a2724; background: #000"><span style="position: absolute; top: 12px; left: 12px; z-index: 2; padding: 3px 8px; background: rgba(11,10,9,.82); border: 1px solid #4a433a; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #c9a46a">Coming soon</span><img class="sp-bg" src="a/tile-forum.jpg" alt="" style="filter: brightness(.88) saturate(.85) blur(.6px)"><div style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); background: #2e6e6b; box-shadow: 0 0 0 1px rgba(241,230,214,.25) inset; padding: 18px 20px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-family: 'Michroma', sans-serif; font-size: 38px; line-height: 1; letter-spacing: .3em; padding-left: .3em; color: #f1e6d6">FORUM</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .24em; color: #cfe3dc">ATRIUM · NATATORIUM</span></div></div>
+<div style="margin-top: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">Liminal mall synth · VST3 · CLAP</span><span style="font-family: 'VT323', monospace; font-size: 22px; line-height: 1; letter-spacing: .06em; white-space: nowrap; color: #8a8378">COMING SOON</span></div>
 <p style="margin: 8px 0 0; font-size: 14px; color: #bdb5a7">A liminal mall synth and the endless pools within.</p>
 </a>
 
@@ -169,10 +169,5 @@ function loop(now){requestAnimationFrame(loop);if(now-last<110)return;last=now;d
 requestAnimationFrame(loop);
 })();
 </script>
-<script>
-document.addEventListener('click',function(e){var b=e.target.closest('[data-yt]');if(!b||!b.dataset.yt)return;
-var i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';
-i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.title=b.getAttribute('aria-label')||'Trailer';
-i.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';b.replaceWith(i);});
-</script></body>
+</body>
 </html>

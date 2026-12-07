@@ -37,7 +37,7 @@ a{color:#e6e0d2}a:hover{color:#c9a46a}
 <a href="index.html" style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">← All instruments</a>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 26px; align-items: flex-start">
 <div style="flex: 1 1 620px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-<div style="grid-column: span 2; position: relative; aspect-ratio: 16 / 9; border: 1px solid #2a2724; background: #000"><div type="button" data-yt="" aria-label="NECROCHOIR trailer" style="position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:default;background:#000 url(a/poster-necrochoir.jpg) center/cover no-repeat"><span style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:VT323,monospace;font-size:24px;letter-spacing:.14em;color:#c9a46a;text-shadow:0 0 8px #000">TRAILER COMING SOON</span></div></div>
+<div style="grid-column: span 2; position: relative; aspect-ratio: 16 / 9; border: 1px solid #2a2724; background: #000"><video src="a/necrochoir.mp4" poster="a/poster-necrochoir.jpg" controls="controls" preload="none" aria-label="NECROCHOIR trailer" style="display: block; width: 100%; height: 100%; background: #000"></video></div>
 <figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img src="a/shot-necrochoir.jpg" alt="The full window" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">The full window</figcaption></figure>
 <figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img src="a/alt-necrochoir.jpg" alt="Requiem, the full section" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">Requiem, the full section</figcaption></figure>
 </div>
@@ -88,10 +88,5 @@ a{color:#e6e0d2}a:hover{color:#c9a46a}
 </footer>
 
 </div>
-<script>
-document.addEventListener('click',function(e){var b=e.target.closest('[data-yt]');if(!b||!b.dataset.yt)return;
-var i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';
-i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.title=b.getAttribute('aria-label')||'Trailer';
-i.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';b.replaceWith(i);});
-</script></body>
+</body>
 </html>
