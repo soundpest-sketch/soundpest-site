@@ -61,8 +61,8 @@ h2[style*="Michroma"]{font-size:26px!important;letter-spacing:.14em!important}
 <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 26px; align-items: flex-start">
 <div style="flex: 1 1 620px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <div style="grid-column: span 2; position: relative; aspect-ratio: 16 / 9; border: 1px solid #2a2724; background: #000"><video src="a/necroporta.mp4" poster="a/poster-necroporta.jpg" controls="controls" preload="none" aria-label="NECROPORTA trailer" style="display: block; width: 100%; height: 100%; background: #000"></video></div>
-<figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img src="a/shot-necroporta.jpg" alt="The full window" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">The full window</figcaption></figure>
-<figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img src="a/alt-necroporta.jpg" alt="Relic VII, Organ of Ruin" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">Relic VII, Organ of Ruin</figcaption></figure>
+<figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img class="sp-zoom" src="a/shot-necroporta.jpg" alt="The full window" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">The full window</figcaption></figure>
+<figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img class="sp-zoom" src="a/alt-necroporta.jpg" alt="Relic VII, Organ of Ruin" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">Relic VII, Organ of Ruin</figcaption></figure>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div class="sp-scan" style="position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid #2a2724; background: #000"><img class="sp-bg" src="a/tile-necroporta.jpg" alt="" style="filter: brightness(.42) contrast(1.1) blur(1px)"><div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11,10,9,.55), transparent 75%)"></div><div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px"><h1 style="margin: 0; font-family: 'UnifrakturMaguntia', serif; font-weight: 400; font-size: 72px; line-height: 1; color: #e8e2d4; text-shadow: 2px 0 0 rgba(232,226,212,.25), 0 0 2px rgba(232,226,212,.8), 0 0 22px rgba(255,170,90,.3)">Necroporta</h1><span aria-hidden="true" style="width: 78%; height: 2px; background: linear-gradient(90deg, transparent, #e8e2d4 12%, #e8e2d4 88%, transparent)"></span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 12px; letter-spacing: .28em; color: #bdb5a7">GRANULAR TOMB ENGINE · RELICS OF THE OLD KEYS</span></div></div>
@@ -111,5 +111,22 @@ h2[style*="Michroma"]{font-size:26px!important;letter-spacing:.14em!important}
 </footer>
 
 </div>
+<div id="sp-lb" role="dialog" aria-modal="true" aria-label="Enlarged picture" hidden style="position: fixed; inset: 0; z-index: 1000; background: rgba(5,4,3,.92); display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; cursor: zoom-out"><img alt="" style="max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid #2a2724; box-shadow: 0 10px 60px rgba(0,0,0,.6)"><span style="position: absolute; top: 14px; right: 22px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #b9b2a6">Close &times;</span></div>
+<script>
+(function(){
+  var lb=document.getElementById('sp-lb'), big=lb.querySelector('img');
+  function open(src,alt){ big.src=src; big.alt=alt||''; lb.hidden=false; lb.style.display='flex'; document.body.style.overflow='hidden'; }
+  function close(){ lb.hidden=true; lb.style.display='none'; big.removeAttribute('src'); document.body.style.overflow=''; }
+  lb.style.display='none';
+  document.querySelectorAll('img.sp-zoom').forEach(function(im){
+    im.style.cursor='zoom-in'; im.tabIndex=0; im.setAttribute('role','button');
+    im.title='Click to enlarge';
+    im.addEventListener('click',function(){ open(im.getAttribute('data-full')||im.src, im.alt); });
+    im.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(im.getAttribute('data-full')||im.src, im.alt); } });
+  });
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !lb.hidden) close(); });
+})();
+</script>
 </body>
 </html>

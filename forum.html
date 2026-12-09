@@ -61,8 +61,8 @@ h2[style*="Michroma"]{font-size:26px!important;letter-spacing:.14em!important}
 <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 26px; align-items: flex-start">
 <div style="flex: 1 1 620px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <div style="grid-column: span 2; position: relative; aspect-ratio: 16 / 9; border: 1px solid #2a2724; background: #000"><video src="a/forum.mp4" poster="a/poster-forum.jpg" controls="controls" preload="none" aria-label="FORUM trailer" style="display: block; width: 100%; height: 100%; background: #000"></video></div>
-<figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img src="a/shot-forum.jpg" alt="ATRIUM, the mall" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">ATRIUM, the mall</figcaption></figure>
-<figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img src="a/alt-forum.jpg" alt="NATATORIUM, the pools" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">NATATORIUM, the pools</figcaption></figure>
+<figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img class="sp-zoom" src="a/shot-forum.jpg" alt="ATRIUM, the mall" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">ATRIUM, the mall</figcaption></figure>
+<figure style="margin: 0"><div class="sp-scan" style="position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #2a2724; background: #000"><img class="sp-zoom" src="a/alt-forum.jpg" alt="NATATORIUM, the pools" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><figcaption style="margin-top: 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8378">NATATORIUM, the pools</figcaption></figure>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <div class="sp-scan" style="position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid #2a2724; background: #000"><img class="sp-bg" src="a/tile-forum.jpg" alt="" style="filter: brightness(.88) saturate(.85) blur(.6px)"><div style="position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); background: #2e6e6b; box-shadow: 0 0 0 1px rgba(241,230,214,.25) inset; padding: 18px 20px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px"><h1 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: .3em; padding-left: .3em; color: #f1e6d6">FORUM</h1><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .24em; color: #cfe3dc">ATRIUM · NATATORIUM</span></div></div>
@@ -115,5 +115,22 @@ h2[style*="Michroma"]{font-size:26px!important;letter-spacing:.14em!important}
 </footer>
 
 </div>
+<div id="sp-lb" role="dialog" aria-modal="true" aria-label="Enlarged picture" hidden style="position: fixed; inset: 0; z-index: 1000; background: rgba(5,4,3,.92); display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; cursor: zoom-out"><img alt="" style="max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid #2a2724; box-shadow: 0 10px 60px rgba(0,0,0,.6)"><span style="position: absolute; top: 14px; right: 22px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #b9b2a6">Close &times;</span></div>
+<script>
+(function(){
+  var lb=document.getElementById('sp-lb'), big=lb.querySelector('img');
+  function open(src,alt){ big.src=src; big.alt=alt||''; lb.hidden=false; lb.style.display='flex'; document.body.style.overflow='hidden'; }
+  function close(){ lb.hidden=true; lb.style.display='none'; big.removeAttribute('src'); document.body.style.overflow=''; }
+  lb.style.display='none';
+  document.querySelectorAll('img.sp-zoom').forEach(function(im){
+    im.style.cursor='zoom-in'; im.tabIndex=0; im.setAttribute('role','button');
+    im.title='Click to enlarge';
+    im.addEventListener('click',function(){ open(im.getAttribute('data-full')||im.src, im.alt); });
+    im.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(im.getAttribute('data-full')||im.src, im.alt); } });
+  });
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !lb.hidden) close(); });
+})();
+</script>
 </body>
 </html>
