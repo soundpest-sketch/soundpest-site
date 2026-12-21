@@ -1,0 +1,61 @@
+# Puts the FORUM launch live: merges branch forum-launch-image into main.
+# Scheduled for midnight Hobart time at the start of 22 December 2026
+# (AEDT, UTC+11), which is 13:00 UTC on 21 December.
+# GitHub may start scheduled runs late when it is busy; to go live by hand,
+# open Actions > "FORUM go-live" > Run workflow.
+# This file changes nothing on the visible site.
+
+name: FORUM go-live
+
+on:
+  schedule:
+    - cron: "0 13 21 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: forum-go-live
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only the 2026 launch (cron repeats every year)
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%Y)" != "2026" ]; then
+            echo "Not 2026; nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge forum-launch-image into main and push
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git fetch origin forum-launch-image
+          if git merge-base --is-ancestor origin/forum-launch-image HEAD; then
+            echo "forum-launch-image is already in main; nothing to do."
+            exit 0
+          fi
+          git merge --no-ff origin/forum-launch-image -m "FORUM launch: merge forum-launch-image into main"
+          git push origin HEAD:main
+
+      - name: Ask GitHub Pages to rebuild (in case the push did not start a build)
+        if: steps.guard.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
